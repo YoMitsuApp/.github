@@ -19,7 +19,7 @@
 
 | Repository | Purpose | Quick Link |
 | :--- | :--- | :--- |
-| **[`YoMitsuApp/YoMiTsu`](https://github.com/YoMitsuApp/YoMiTsu)** | Main hybrid Flutter + Rust app (`7 Worlds`, `YoKitsu Tracker`, `25 Themes`, `15 Ambient FX`, Brave `adblock-rust` Shields) | [Releases](https://github.com/YoMitsuApp/YoMiTsu/releases/latest) |
+| **[`YoMitsuApp/YoMiTsu`](https://github.com/YoMitsuApp/YoMiTsu)** | Main hybrid Flutter + Rust app (`7 Worlds`, `YoMiTsu Tracker`, `25 Themes`, `18 Ambient FX`, Brave `adblock-rust` Shields) | [Releases](https://github.com/YoMitsuApp/YoMiTsu/releases/latest) |
 | **[`YoMitsuApp/yomitsu-parsers`](https://github.com/YoMitsuApp/yomitsu-parsers)** | Decoupled OTA `sources_bundle.json` (243 audited sources) & live health telemetry | [**SOURCES.md**](https://github.com/YoMitsuApp/yomitsu-parsers/blob/main/SOURCES.md) |
 | **[`YoMitsuApp/yomitsu-originals`](https://github.com/YoMitsuApp/yomitsu-originals)** | Cloud catalog powering `YoMiTsu One Novel` & the hidden 7-tap Creator CMS | [Catalog](https://github.com/YoMitsuApp/yomitsu-originals/blob/main/catalog.json) |
 
@@ -28,14 +28,14 @@
 ## 📸 Live Cross-Platform Screenshots
 
 ### Mobile (`Android` & `iOS`)
-| Android Portal Hub | Android YoKitsu Tracker | Android Themes & FX | iOS Portal Hub | iOS YoKitsu Tracker |
+| Android Portal Hub | Android YoMiTsu Tracker | Android Themes & FX | iOS Portal Hub | iOS YoMiTsu Tracker |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/android/android_portal_hub.png" width="180" /> | <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/android/android_yokitsu_tracker.png" width="180" /> | <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/android/android_themes_animations.png" width="180" /> | <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/ios/ios_portal_hub.png" width="180" /> | <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/ios/ios_yokitsu_tracker.png" width="180" /> |
+| <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/android/android_portal_hub.png" width="180" /> | <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/android/android_yomitsu_tracker.png" width="180" /> | <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/android/android_themes_animations.png" width="180" /> | <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/ios/ios_portal_hub.png" width="180" /> | <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/ios/ios_yomitsu_tracker.png" width="180" /> |
 
 ### Desktop (`macOS`, `Windows` & `Linux`)
-| macOS YoKitsu Tracker | Windows Inspector | Linux Portal Hub |
+| macOS YoMiTsu Tracker | Windows Inspector | Linux Portal Hub |
 | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/macos/macos_yokitsu_tracker.png" width="300" /> | <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/windows/windows_yokitsu_tracker.png" width="300" /> | <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/linux/linux_portal_hub.png" width="300" /> |
+| <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/macos/macos_yomitsu_tracker.png" width="300" /> | <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/windows/windows_yomitsu_tracker.png" width="300" /> | <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/screenshots/linux/linux_portal_hub.png" width="300" /> |
 
 ---
 
