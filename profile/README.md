@@ -10,7 +10,7 @@
     <img src="https://img.shields.io/badge/Core-Flutter%20%2B%20Rust-F97316?style=for-the-badge&logo=rust" alt="Flutter + Rust" />
     <img src="https://img.shields.io/badge/Sources-243%20Audited-10B981?style=for-the-badge" alt="243 Sources" />
   </p>
-  <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/images/yomitsu_v3_banner.png" width="100%" alt="YoMiTsu v3.0.0 Banner" />
+  <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/images/yomitsu_v3_banner.png" width="100%" alt="YoMiTsu v3.1.0 Banner" />
 </div>
 
 ---
