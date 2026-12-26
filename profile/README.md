@@ -6,7 +6,7 @@
     <a href="https://github.com/YoMitsuApp/YoMiTsu/releases/latest">
       <img src="https://img.shields.io/github/v/release/YoMitsuApp/YoMiTsu?style=for-the-badge&color=22D3EE" alt="Latest Release" />
     </a>
-    <img src="https://img.shields.io/badge/Version-v3.5.2-8B5CF6?style=for-the-badge" alt="v3.5.2" />
+    <img src="https://img.shields.io/badge/Version-v3.5.3-8B5CF6?style=for-the-badge" alt="v3.5.3" />
     <a href="https://t.me/+ayCxpz7ovjQ0NWRl"><img src="https://img.shields.io/badge/Community-Telegram-2AABEE?style=for-the-badge&logo=telegram&logoColor=white" alt="YoMiTsu Community Telegram" /></a>
     <img src="https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Linux%20%7C%20Windows%20%7C%20macOS-E8C068?style=for-the-badge" alt="5 Platforms" />
     <img src="https://img.shields.io/badge/Core-Flutter%20%2B%20Rust-F97316?style=for-the-badge&logo=rust" alt="Flutter + Rust" />
