@@ -1,16 +1,16 @@
 <div align="center">
-  <img src="profile/yomitsu_logo.png" width="112" height="112" alt="YoMiTsuApp Logo" />
+  <img src="https://raw.githubusercontent.com/YoMitsuApp/.github/main/assets/yomitsu_logo.png" width="112" height="112" alt="YoMiTsuApp Logo" />
   <h1>YoMiTsuApp (ヨミツ)</h1>
   <h3><em>READ • WATCH • TRANSLATE • TRACK • CREATE</em></h3>
   <p>
     <a href="https://github.com/YoMitsuApp/YoMiTsu/releases/latest">
       <img src="https://img.shields.io/github/v/release/YoMitsuApp/YoMiTsu?style=for-the-badge&color=22D3EE" alt="Latest Release" />
     </a>
+    <img src="https://img.shields.io/badge/Version-v3.5.0-8B5CF6?style=for-the-badge" alt="v3.5.0" />
     <img src="https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Linux%20%7C%20Windows%20%7C%20macOS-E8C068?style=for-the-badge" alt="5 Platforms" />
     <img src="https://img.shields.io/badge/Core-Flutter%20%2B%20Rust-F97316?style=for-the-badge&logo=rust" alt="Flutter + Rust" />
     <img src="https://img.shields.io/badge/Sources-243%20Audited-10B981?style=for-the-badge" alt="243 Sources" />
   </p>
-  <img src="https://raw.githubusercontent.com/YoMitsuApp/YoMiTsu/main/assets/images/yomitsu_v3_banner.png" width="100%" alt="YoMiTsu v3.1.0 Banner" />
 </div>
 
 ---
