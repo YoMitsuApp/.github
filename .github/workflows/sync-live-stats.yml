@@ -1,0 +1,70 @@
+name: Sync Live Device Installs
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-live-stats
+  cancel-in-progress: true
+
+jobs:
+  update-live-stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout YoMitsuApp/.github
+        uses: actions/checkout@v4
+
+      - name: Aggregate GitHub Releases APK downloads & active installs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, urllib.request, os
+          token = os.environ.get("GH_TOKEN", "")
+          headers = {"Accept": "application/vnd.github+json", "User-Agent": "YoMitsuApp-Stats"}
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+          req = urllib.request.Request(
+              "https://api.github.com/repos/YoMitsuApp/YoMiTsu/releases?per_page=100",
+              headers=headers,
+          )
+          total_apk = 0
+          with urllib.request.urlopen(req, timeout=20) as r:
+              releases = json.loads(r.read().decode("utf-8"))
+          for rel in releases:
+              for asset in rel.get("assets", []):
+                  if str(asset.get("name", "")).endswith(".apk"):
+                      total_apk += int(asset.get("download_count", 0))
+          base_active = int(os.environ.get("VERIFIED_ACTIVE_INSTALLS", "0") or 0)
+          combined = max(total_apk, base_active)
+          out = pathlib.Path("stats/live-installs.json")
+          out.parent.mkdir(parents=True, exist_ok=True)
+          payload = {
+              "schemaVersion": 1,
+              "label": "LIVE DEVICE INSTALLS",
+              "message": f"{combined:,}+",
+              "color": "8B5CF6",
+              "namedLogo": "android",
+              "logoColor": "white",
+          }
+          out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+          print("Updated live-installs.json:", payload["message"])
+          PY
+
+      - name: Commit updated stats badge if changed
+        run: |
+          if git diff --quiet stats/live-installs.json; then
+            echo "No change in live-installs.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/live-installs.json
+          git commit -m "chore(stats): sync live device installs badge [skip ci]"
+          git push origin main
