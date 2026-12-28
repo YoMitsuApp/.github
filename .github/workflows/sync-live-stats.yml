@@ -1,4 +1,4 @@
-name: Sync Live Device Installs
+name: Sync Live Device Installs & Public Sponsors
 
 on:
   schedule:
@@ -20,12 +20,13 @@ jobs:
       - name: Checkout YoMitsuApp/.github
         uses: actions/checkout@v4
 
-      - name: Aggregate GitHub Releases APK downloads & active installs
+      - name: Aggregate GitHub Releases APK downloads & refresh live-installs.json
         env:
           GH_TOKEN: ${{ github.token }}
+          SPONSORS_READ_TOKEN: ${{ secrets.SPONSORS_READ_TOKEN }}
         run: |
           python3 - <<'PY'
-          import json, pathlib, urllib.request, os
+          import datetime, json, os, pathlib, urllib.request
           token = os.environ.get("GH_TOKEN", "")
           headers = {"Accept": "application/vnd.github+json", "User-Agent": "YoMitsuApp-Stats"}
           if token:
@@ -47,24 +48,58 @@ jobs:
           out.parent.mkdir(parents=True, exist_ok=True)
           payload = {
               "schemaVersion": 1,
-              "label": "LIVE DEVICE INSTALLS",
+              "label": "live installs",
               "message": f"{combined:,}+",
-              "color": "8B5CF6",
+              "color": "3fb950",
               "namedLogo": "android",
               "logoColor": "white",
           }
           out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
           print("Updated live-installs.json:", payload["message"])
+
+          # Optional token-backed refresh of public sponsors.json
+          sp_tok = os.environ.get("SPONSORS_READ_TOKEN", "").strip()
+          sp_path = pathlib.Path("sponsors.json")
+          existing = {"schemaVersion": 1, "maintainer": "OneShadowAK", "sponsorsUrl": "https://github.com/sponsors/OneShadowAK", "sponsors": []}
+          if sp_path.exists():
+              try:
+                  existing = json.loads(sp_path.read_text(encoding="utf-8"))
+              except Exception:
+                  pass
+          if sp_tok:
+              try:
+                  gql = json.dumps({
+                      "query": '{ user(login:"OneShadowAK") { sponsorshipsAsMaintainer(first:100, includePrivate:false) { nodes { sponsorEntity { ... on User { login } ... on Organization { login } } tier { name } } } } }'
+                  }).encode("utf-8")
+                  greq = urllib.request.Request(
+                      "https://api.github.com/graphql",
+                      data=gql,
+                      headers={"Authorization": f"Bearer {sp_tok}", "Accept": "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "YoMitsuApp-Stats"},
+                  )
+                  with urllib.request.urlopen(greq, timeout=20) as gr:
+                      gdata = json.loads(gr.read().decode("utf-8"))
+                  nodes = gdata.get("data", {}).get("user", {}).get("sponsorshipsAsMaintainer", {}).get("nodes", [])
+                  sponsors = []
+                  for n in nodes:
+                      login = (n.get("sponsorEntity") or {}).get("login")
+                      if login:
+                          sponsors.append({"username": login, "tier": ((n.get("tier") or {}).get("name") or "GitHub Sponsor")})
+                  existing["sponsors"] = sponsors
+                  existing["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                  sp_path.write_text(json.dumps(existing, indent=2) + "\n", encoding="utf-8")
+                  print("Updated sponsors.json count:", len(sponsors))
+              except Exception as exc:
+                  print("Skipping sponsors.json refresh:", type(exc).__name__)
           PY
 
-      - name: Commit updated stats badge if changed
+      - name: Commit updated stats & sponsors if changed
         run: |
-          if git diff --quiet stats/live-installs.json; then
-            echo "No change in live-installs.json"
+          if git diff --quiet stats/live-installs.json sponsors.json; then
+            echo "No change in stats/live-installs.json or sponsors.json"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats/live-installs.json
-          git commit -m "chore(stats): sync live device installs badge [skip ci]"
+          git add stats/live-installs.json sponsors.json
+          git commit -m "chore(stats): sync live device installs & public sponsors [skip ci]"
           git push origin main

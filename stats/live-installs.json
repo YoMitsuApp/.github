@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "label": "LIVE DEVICE INSTALLS",
+  "label": "live installs",
   "message": "104+",
-  "color": "8B5CF6",
+  "color": "3fb950",
   "namedLogo": "android",
   "logoColor": "white"
 }
