@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/YoMitsuApp/.github/main/assets/yomitsu_logo.png" width="116" height="116" alt="YoMiTsuApp Logo" />
+  <img src="https://raw.githubusercontent.com/YoMitsuApp/.github/main/assets/yomitsu-logo.png" width="116" height="116" alt="YoMiTsuApp Logo" />
   <h1>YoMiTsuApp (ヨミツ)</h1>
   <h3><em>READ • WATCH • TRACK • DISCUSS • REPORT — PURE KOTLIN</em></h3>
   <p>Founded by <b>Amit Kushwaha</b> — Privacy-first native Kotlin reading, streaming, tracking &amp; community ecosystem.</p>
