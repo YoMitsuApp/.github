@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/YoMitsuApp/.github/main/assets/yomitsu_logo.png" width="132" height="132" alt="YoMitsuApp 3D Cyber-Cat Logo" />
+  <img src="../assets/yomitsu-app-logo.png" width="132" height="132" alt="YoMiTsu Digital Neko App Logo" />
   <h1>YoMitsuApp (ヨミツ)</h1>
   <h3><em>READ • WATCH • TRACK • DISCUSS • REPORT — PURE KOTLIN</em></h3>
   <p>Founded by <b>Amit Kushwaha</b> — Privacy-first native Kotlin reading, streaming, tracking &amp; community ecosystem.</p>
